@@ -10,6 +10,7 @@ displayName = "${name}"
 version = "${version}"
 authors = "${authors}"
 description = "${description}"
+logoFile = "apothic_integration.png"
 displayURL = "${homepage}"
 
 [[dependencies.${id}]]

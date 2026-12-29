@@ -1,0 +1,76 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check the release settings
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          read_property() {
+            grep -m1 "^$1 = " stonecutter.properties.toml | sed -E 's/.*"(.*)".*/\1/'
+          }
+          version=$(read_property mod.version)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match mod.version $version"
+            exit 1
+          fi
+          if [ ! -f "changelogs/$version.md" ]; then
+            echo "::error::changelogs/$version.md is missing"
+            exit 1
+          fi
+          if [ -z "$(read_property publish.curseforge)" ]; then
+            echo "::error::publish.curseforge is not set"
+            exit 1
+          fi
+          if [ -z "$CURSEFORGE_TOKEN" ]; then
+            echo "::error::The CURSEFORGE_TOKEN secret is not set"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "RELEASE_TYPE=$(read_property publish.type)" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew buildAndCollect
+
+      - name: Publish to GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          if [ "$RELEASE_TYPE" != "release" ]; then
+            flags+=(--prerelease)
+          fi
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" "build/libs/$VERSION"/*.jar \
+              --verify-tag \
+              --title "Apothic Integration $VERSION" \
+              --notes-file "changelogs/$VERSION.md" \
+              "${flags[@]}"
+
+      - name: Publish to CurseForge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: ./gradlew publishCurseforge

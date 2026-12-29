@@ -4,16 +4,21 @@ mod.group = "io.github.twister716.apothicintegration"
 mod.version = "0.1.0"
 mod.authors = "Twister716"
 mod.description = "Salvage gear from other mods into its materials with Apotheosis's Salvaging Table."
-mod.license = "LGPL-3.0-only"
+mod.license = "MIT"
 mod.homepage = "https://github.com/twister716/ApothicIntegration"
 mod.sources = "https://github.com/twister716/ApothicIntegration"
 mod.issues = "https://github.com/twister716/ApothicIntegration/issues"
 
+publish.type = "beta"
+publish.curseforge = ""
+
 ["1.21.1"]
 mod.mc_releases = ["1.21.1"]
+publish.mc_versions = "1.21.1"
 
 ["26.1.2"]
 mod.mc_releases = ["26.1.2"]
+publish.mc_versions = "26.1.2"
 
 [neoforge."1.21.1"]
 mod.mc_compat = "[1.21.1]"
