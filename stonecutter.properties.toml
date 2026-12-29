@@ -1,0 +1,29 @@
+mod.id = "apothic_integration"
+mod.name = "Apothic Integration"
+mod.group = "io.github.twister716.apothicintegration"
+mod.version = "0.1.0"
+mod.authors = "Twister716"
+mod.description = "Salvage gear from other mods into its materials with Apotheosis's Salvaging Table."
+mod.license = "LGPL-3.0-only"
+mod.homepage = "https://github.com/twister716/ApothicIntegration"
+mod.sources = "https://github.com/twister716/ApothicIntegration"
+mod.issues = "https://github.com/twister716/ApothicIntegration/issues"
+
+["1.21.1"]
+mod.mc_releases = ["1.21.1"]
+
+[neoforge."1.21.1"]
+mod.mc_compat = "[1.21.1]"
+mod.loader_compat = "[21.1.235,)"
+mod.apotheosis_compat = "[8.9.1,)"
+deps.neo_loader = "21.1.266"
+deps.apotheosis = "dev.shadowsoffire:Apotheosis:1.21.1-8.9.1"
+deps.placebo = "dev.shadowsoffire:Placebo:1.21.1-9.9.4"
+deps.apothic_attributes = "dev.shadowsoffire:ApothicAttributes:1.21.1-2.10.0"
+dev.apothic_enchanting = "dev.shadowsoffire:ApothicEnchanting:1.21.1-1.6.2"
+dev.apothic_spawners = "dev.shadowsoffire:ApothicSpawners:1.21.1-1.4.0"
+dev.patchouli = "vazkii.patchouli:Patchouli:1.21-87-NEOFORGE"
+dev.curios = "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
+dev.jei = "curse.maven:jei-238222:9882346"
+dev.mezz_config = "curse.maven:mezzconfig-1689768:9527937"
+dev.jade = "maven.modrinth:nvQzSEkH:eYz2YBGT"
