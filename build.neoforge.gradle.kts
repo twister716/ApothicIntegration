@@ -24,7 +24,7 @@ repositories {
     strictMaven("https://www.cursemaven.com", "CurseForge", "curse.maven")
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
     strictMaven("https://maven.shadowsoffire.dev/releases", "Shadows", "dev.shadowsoffire")
-    strictMaven("https://maven.blamejared.com", "BlameJared", "vazkii.patchouli")
+    strictMaven("https://maven.blamejared.com", "BlameJared", "vazkii.patchouli", "mezz.jei", "net.mezzdev.config")
     strictMaven("https://maven.theillusivec4.top", "TheIllusiveC4", "top.theillusivec4.curios")
 }
 
@@ -38,17 +38,15 @@ dependencies {
     implementation(sc.properties["deps.apotheosis"])
     implementation(sc.properties["deps.placebo"])
     implementation(sc.properties["deps.apothic_attributes"])
-    localRuntime(sc.properties["dev.apothic_enchanting"])
-    localRuntime(sc.properties["dev.apothic_spawners"])
-    localRuntime(sc.properties["dev.patchouli"])
-    localRuntime(sc.properties["dev.curios"])
-    localRuntime(sc.properties["dev.jei"])
-    localRuntime(sc.properties["dev.mezz_config"])
-    localRuntime(sc.properties["dev.jade"])
+    sc.properties["dev.mods"].split(',').forEach { localRuntime(it.trim()) }
 }
+
+val accessTransformer = rootProject.file("src/main/accesstransformers/${sc.current.version.substringBeforeLast('.')}.cfg")
+val runDirectory = if (sc.current.version == "1.21.1") "run" else "run/${sc.current.version}"
 
 neoForge {
     version = sc.properties["deps.neo_loader"]
+    if (accessTransformer.exists()) accessTransformers.from(accessTransformer)
 
     mods {
         register(modId) {
@@ -63,13 +61,13 @@ neoForge {
 
         register("client") {
             ideName = "Client ${sc.current.project}"
-            gameDirectory = file("../../run/")
+            gameDirectory = rootProject.file(runDirectory)
             client()
         }
 
         register("server") {
             ideName = "Server ${sc.current.project}"
-            gameDirectory = file("../../run/server/")
+            gameDirectory = rootProject.file("$runDirectory/server")
             server()
             programArgument("--nogui")
         }
@@ -113,6 +111,13 @@ tasks {
         }
 
         filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
+
+        if (accessTransformer.exists()) {
+            from(accessTransformer) {
+                into("META-INF")
+                rename { "accesstransformer.cfg" }
+            }
+        }
 
         exclude("fabric.mod.json", "META-INF/mods.toml")
     }
