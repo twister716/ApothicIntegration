@@ -10,7 +10,7 @@ mod.sources = "https://github.com/twister716/ApothicIntegration"
 mod.issues = "https://github.com/twister716/ApothicIntegration/issues"
 
 publish.type = "beta"
-publish.curseforge = ""
+publish.curseforge = "1915341"
 
 ["1.21.1"]
 mod.mc_releases = ["1.21.1"]
